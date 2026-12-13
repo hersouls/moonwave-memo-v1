@@ -37,17 +37,19 @@ export function BacklinksPanel({ memoId, title }: BacklinksPanelProps) {
       </button>
 
       {isOpen && (
-        <div className="px-3 pb-3 space-y-1 animate-in fade-in slide-in-from-top-1 duration-200">
+        <ul className="mw-list memo-link-rows px-3 pb-3 animate-in fade-in slide-in-from-top-1 duration-200">
           {backlinks.map((memo) => (
-            <button type="button"
-              key={memo.id}
-              onClick={() => navigate(`/memo/${memo.id}`)}
-              className="mw-text-button mw-text-button--ghost mw-text-button--medium mw-text-button--default w-full truncate"
-            >
-              <span>{memo.title || '제목 없음'}</span>
-            </button>
+            <li key={memo.id}>
+              <button type="button"
+                onClick={() => navigate(`/memo/${memo.id}`)}
+                className="mw-list-button"
+                title={memo.title || undefined}
+              >
+                <span className="mw-list-headline__text">{memo.title || '제목 없음'}</span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   )

@@ -90,22 +90,20 @@ export function OutlineList({ headings, onScrollToLine, onScrollToHeadingIndex }
   const minLevel = Math.min(...headings.map((h) => h.level))
   return (
     <nav aria-label="문서 목차">
-      {headings.map((heading, index) => (
-        <button type="button"
-          key={heading.line}
-          onClick={() => onScrollToHeadingIndex ? onScrollToHeadingIndex(index) : onScrollToLine(heading.line)}
-          className="mw-text-button mw-text-button--ghost mw-text-button--medium mw-text-button--default w-full justify-start truncate"
-          style={{ paddingLeft: `${(heading.level - minLevel) * 12 + 10}px` }}
-          title={heading.text}
-        >
-          <span className={clsx(
-            heading.level === 1 && 'font-semibold text-zinc-800 dark:text-zinc-200',
-            heading.level === 2 && 'font-medium',
-          )}>
-            {heading.text}
-          </span>
-        </button>
-      ))}
+      <ul className="mw-list memo-link-rows">
+        {headings.map((heading, index) => (
+          <li key={heading.line}>
+            <button type="button"
+              onClick={() => onScrollToHeadingIndex ? onScrollToHeadingIndex(index) : onScrollToLine(heading.line)}
+              className="mw-list-button"
+              style={{ paddingInlineStart: `calc(var(--space-8) + ${heading.level - minLevel} * var(--space-12))` }}
+              title={heading.text}
+            >
+              <span className={clsx('mw-list-headline__text', heading.level === 1 && 'font-semibold')}>{heading.text}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
     </nav>
   )
 }

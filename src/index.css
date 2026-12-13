@@ -566,6 +566,17 @@ body {
 .memo-inspector__facts dt { color: var(--text-tertiary); }
 .memo-inspector__facts dd { min-width: 0; text-align: right; color: var(--text-primary); }
 
+/* 목차와 연결된 메모의 줄: 글이 메모에서 온 내용이라 글자 버튼이 아니라 키트 List의 누르는 줄이에요.
+   키트의 mw-list-button은 높이와 여백을 정하지 않아서, 누르는 높이와 좌우 여백을 여기서 줘요. */
+.memo-link-rows .mw-list-button {
+  width: 100%;
+  min-height: var(--mw-touch);
+  padding-inline: var(--space-8);
+  border-radius: var(--radius-8);
+  text-align: start;
+}
+.memo-link-rows .mw-list-button:hover { background: var(--fill-tertiary-hover); }
+
 /* ========================================
    편집기: 내용 칸
    ======================================== */
